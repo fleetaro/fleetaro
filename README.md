@@ -1,16 +1,27 @@
-## Hi there 👋
+# Fleetaro
 
-<!--
-**fleetaro/fleetaro** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Move people. Move goods. Pay cashless.**
 
-Here are some ideas to get you started:
+Nigeria ride & logistics PWA built for the Interswitch Hackathon.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Fleetaro Ride** – book car, bike, keke, or bus
+- **Fleetaro Cargo** – parcels & freight with escrow until delivery code is confirmed
+- One driver profile + wallet for both rides and cargo
+
+## Tech Stack
+
+- Next.js 14 (App Router) + TypeScript + Tailwind CSS
+- Supabase (Auth, Postgres, Realtime, RLS)
+- Leaflet + OpenStreetMap (no paid map keys)
+- Interswitch sandbox (payments, payouts, BVN/license, airtime) with full mock mode
+- Vercel deployment
+- Mobile-first PWA (installable)
+
+## Quick Start
+
+1. Create Supabase project, run `supabase/migrations/001_initial.sql`
+2. Copy `.env.example` → `.env.local` (set `INTERSWITCH_MOCK=true`)
+3. `npm install && npm run dev`
+4. Deploy on Vercel and set the same env vars
+
+Built for Interswitch Hackathon · Nigeria
