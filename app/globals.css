@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-green: #16a34a;
+  --brand-navy: #102a43;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-brand-navy-950 text-white antialiased;
+  min-height: 100dvh;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+}
+
+.btn-primary {
+  @apply btn bg-brand-green-600 text-white hover:bg-brand-green-500;
+}
+
+.btn-secondary {
+  @apply btn bg-brand-navy-800 text-white border border-brand-navy-600 hover:bg-brand-navy-700;
+}
+
+.btn-outline {
+  @apply btn border-2 border-brand-green-500 text-brand-green-400 hover:bg-brand-green-500/10;
+}
+
+.input {
+  @apply w-full rounded-xl bg-brand-navy-900 border border-brand-navy-700 px-4 py-3 text-white placeholder:text-brand-navy-400 focus:outline-none focus:ring-2 focus:ring-brand-green-500 focus:border-transparent;
+  min-height: 48px;
+}
+
+.card {
+  @apply rounded-2xl bg-brand-navy-900 border border-brand-navy-800 p-4;
+}
+
+.leaflet-container {
+  background: #102a43 !important;
+  font-family: inherit;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0);
+}
