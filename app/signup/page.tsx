@@ -44,7 +44,8 @@ export default function SignupPage() {
 
     // Create profile row if user was created
     if (data.user) {
-      await supabase.from('profiles').upsert({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (supabase.from('profiles') as any).upsert({
         id: data.user.id,
         full_name: fullName,
         phone,
