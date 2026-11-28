@@ -48,7 +48,6 @@ export default function DashboardPage() {
       if (profileData) {
         setProfile(profileData as Profile);
       } else {
-        // Fallback from auth metadata
         setProfile({
           id: user.id,
           full_name: (user.user_metadata?.full_name as string) || null,
@@ -121,45 +120,109 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        {/* Quick actions */}
+        {/* Quick actions – 5 icons: 2 left, center circle, 2 right */}
         <section>
-          <h2 className="text-sm font-medium text-brand-navy-400 mb-3 uppercase tracking-wide">
+          <h2 className="text-sm font-medium text-brand-navy-400 mb-4 uppercase tracking-wide">
             Quick actions
           </h2>
-          <div className="grid grid-cols-2 gap-3">
-            {!isDriver && (
-              <>
-                <Link href="/ride" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
+
+          {!isDriver ? (
+            <div className="flex items-center justify-between gap-2">
+              {/* Left column – 2 icons */}
+              <div className="flex flex-col gap-3 flex-1">
+                <Link
+                  href="/ride"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-xl leading-none">🚲🚗</span>
+                  <span className="text-xs font-medium text-center leading-tight">Book a Ride</span>
+                </Link>
+                <Link
+                  href="/wallet"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-2xl">💰</span>
+                  <span className="text-xs font-medium text-center">Wallet</span>
+                </Link>
+              </div>
+
+              {/* Center circle */}
+              <div className="flex-shrink-0 px-1">
+                <Link
+                  href="/ride"
+                  className="w-20 h-20 rounded-full bg-brand-green-600 flex flex-col items-center justify-center shadow-lg shadow-brand-green-600/40 active:scale-95 transition border-4 border-brand-green-500/50"
+                >
                   <span className="text-2xl">🚗</span>
-                  <span className="text-sm font-medium">Book a Ride</span>
+                  <span className="text-[10px] font-semibold text-white mt-0.5">Go</span>
                 </Link>
-                <Link href="/cargo" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
+              </div>
+
+              {/* Right column – 2 icons */}
+              <div className="flex flex-col gap-3 flex-1">
+                <Link
+                  href="/cargo"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
                   <span className="text-2xl">📦</span>
-                  <span className="text-sm font-medium">Send Cargo</span>
+                  <span className="text-xs font-medium text-center leading-tight">Send & Receive</span>
                 </Link>
-              </>
-            )}
-            {isDriver && (
-              <>
-                <Link href="/driver/jobs" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
+                <Link
+                  href="/history"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-2xl">📜</span>
+                  <span className="text-xs font-medium text-center">History</span>
+                </Link>
+              </div>
+            </div>
+          ) : (
+            /* Driver layout – same structure */
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col gap-3 flex-1">
+                <Link
+                  href="/driver/jobs"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
                   <span className="text-2xl">📋</span>
-                  <span className="text-sm font-medium">Available Jobs</span>
+                  <span className="text-xs font-medium text-center leading-tight">Available Jobs</span>
                 </Link>
-                <Link href="/driver/active" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
+                <Link
+                  href="/wallet"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-2xl">💰</span>
+                  <span className="text-xs font-medium text-center">Wallet</span>
+                </Link>
+              </div>
+
+              <div className="flex-shrink-0 px-1">
+                <Link
+                  href="/driver/active"
+                  className="w-20 h-20 rounded-full bg-brand-green-600 flex flex-col items-center justify-center shadow-lg shadow-brand-green-600/40 active:scale-95 transition border-4 border-brand-green-500/50"
+                >
                   <span className="text-2xl">🛣️</span>
-                  <span className="text-sm font-medium">Active Trip</span>
+                  <span className="text-[10px] font-semibold text-white mt-0.5">Active</span>
                 </Link>
-              </>
-            )}
-            <Link href="/wallet" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
-              <span className="text-2xl">💰</span>
-              <span className="text-sm font-medium">Wallet</span>
-            </Link>
-            <Link href="/history" className="card flex flex-col items-center gap-2 py-5 active:scale-[0.98] transition">
-              <span className="text-2xl">📜</span>
-              <span className="text-sm font-medium">History</span>
-            </Link>
-          </div>
+              </div>
+
+              <div className="flex flex-col gap-3 flex-1">
+                <Link
+                  href="/driver/active"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-2xl">📦</span>
+                  <span className="text-xs font-medium text-center leading-tight">Cargo Jobs</span>
+                </Link>
+                <Link
+                  href="/history"
+                  className="card flex flex-col items-center gap-1.5 py-4 px-2 active:scale-[0.98] transition"
+                >
+                  <span className="text-2xl">📜</span>
+                  <span className="text-xs font-medium text-center">History</span>
+                </Link>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Profile summary */}
