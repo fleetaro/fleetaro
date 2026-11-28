@@ -4,8 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-
-type Role = 'rider' | 'driver';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -13,7 +12,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState<Role>('rider');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,8 +29,7 @@ export default function SignupPage() {
       options: {
         data: {
           full_name: fullName,
-          phone,
-          role,
+          phone: phone || null,
         },
       },
     });
@@ -42,14 +40,14 @@ export default function SignupPage() {
       return;
     }
 
-    // Create profile row if user was created
+    // Create profile row if user was created (role selected later in account)
     if (data.user) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       await (supabase.from('profiles') as any).upsert({
         id: data.user.id,
         full_name: fullName,
-        phone,
-        role,
+        phone: phone || null,
+        role: null,
       });
     }
 
@@ -66,38 +64,12 @@ export default function SignupPage() {
       </div>
 
       <div className="flex-1 flex flex-col max-w-sm mx-auto w-full">
-        <div className="mb-6 text-center">
+        <div className="mb-8 text-center">
           <div className="w-14 h-14 rounded-2xl bg-brand-green-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-brand-green-600/30">
             <span className="text-2xl">🚗</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Create account</h1>
           <p className="text-brand-navy-300 mt-1 text-sm">Join Fleetaro</p>
-        </div>
-
-        {/* Role selector */}
-        <div className="grid grid-cols-2 gap-2 mb-6">
-          <button
-            type="button"
-            onClick={() => setRole('rider')}
-            className={`rounded-xl py-3 text-sm font-medium border transition-all ${
-              role === 'rider'
-                ? 'bg-brand-green-600/20 border-brand-green-500 text-brand-green-400'
-                : 'bg-brand-navy-900 border-brand-navy-700 text-brand-navy-300'
-            }`}
-          >
-            👤 Rider / Sender
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole('driver')}
-            className={`rounded-xl py-3 text-sm font-medium border transition-all ${
-              role === 'driver'
-                ? 'bg-brand-green-600/20 border-brand-green-500 text-brand-green-400'
-                : 'bg-brand-navy-900 border-brand-navy-700 text-brand-navy-300'
-            }`}
-          >
-            🚗 Driver
-          </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -135,12 +107,11 @@ export default function SignupPage() {
 
           <div>
             <label htmlFor="phone" className="block text-sm text-brand-navy-300 mb-1.5">
-              Phone number
+              Phone number <span className="text-brand-navy-500">(optional)</span>
             </label>
             <input
               id="phone"
               type="tel"
-              required
               autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -153,17 +124,27 @@ export default function SignupPage() {
             <label htmlFor="password" className="block text-sm text-brand-navy-300 mb-1.5">
               Password
             </label>
-            <input
-              id="password"
-              type="password"
-              required
-              minLength={6}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="input"
-              placeholder="At least 6 characters"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={6}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input pr-12"
+                placeholder="At least 6 characters"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-navy-400 hover:text-white transition-colors"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
 
           {error && (
